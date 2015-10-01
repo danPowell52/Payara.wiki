@@ -590,13 +590,13 @@ There are 2 key annotations for firing and listening to CDI Events in Payara Mic
 The first is @Outbound.
 The @Outbound annotation indicates the event should be sent outbound from the micro service. CustomMessage is just a standard POJO from the example application. You can send any POJO from your application as long as it is Serializable.
 For Example
-'@Inject
+`@Inject
     @Outbound
-    Event<CustomMessage> event;'
+    Event<CustomMessage> event;`
 To send the event you then just use the standard CDI api;
 
-'CustomMessage message = new CustomMessage ( 'test', 'server-1');
- event.fire(message);'
+`CustomMessage message = new CustomMessage ( 'test', 'server-1');
+ event.fire(message);`
 
 The second annotation is @Inbound.
 The @Inbound annotation tells Payara Micro that you are interested in receiving events raised by other Payara Micro instances in the microservices fabric;
