@@ -601,9 +601,9 @@ To send the event you then just use the standard CDI api;
 The second annotation is @Inbound.
 The @Inbound annotation tells Payara Micro that you are interested in receiving events raised by other Payara Micro instances in the microservices fabric;
 
-  '  public void observe(@Observes @Inbound CustomMessage event) {
+  `  public void observe(@Observes @Inbound CustomMessage event) {
         Logger.getLogger(this.getClass().getName()).log(Level.INFO, "MessageReceiverBean Received Event {0}", event);
-    }'
+    }`
 
 
 
