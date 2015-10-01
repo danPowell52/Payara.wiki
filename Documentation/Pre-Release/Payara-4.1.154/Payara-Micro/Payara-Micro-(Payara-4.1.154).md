@@ -585,6 +585,28 @@ Both return a Map with a key/value type of `<InstanceDescriptor, Future<T>>`, wh
 # 12. Firing and Listening for CDI Events
 Payara Micro has the ability to listen for and fire CDI events across the cluster of a PayaraMicroRuntime instance.
 
+There are 2 key annotations for firing and listening to CDI Events in Payara Micro. 
+
+The first is @Outbound.
+The @Outbound annotation indicates the event should be sent outbound from the micro service. CustomMessage is just a standard POJO from the example application. You can send any POJO from your application as long as it is Serializable.
+For Example
+'@Inject
+    @Outbound
+    Event<CustomMessage> event;'
+To send the event you then just use the standard CDI api;
+
+'CustomMessage message = new CustomMessage ( 'test', 'server-1');
+ event.fire(message);'
+
+The second annotation is @Inbound.
+The @Inbound annotation tells Payara Micro that you are interested in receiving events raised by other Payara Micro instances in the microservices fabric;
+
+  '  public void observe(@Observes @Inbound CustomMessage event) {
+        Logger.getLogger(this.getClass().getName()).log(Level.INFO, "MessageReceiverBean Received Event {0}", event);
+    }'
+
+
+
 You can view the methods associated with CDI Events in the [appendices](#13223-cdi-methods).
 
 # 13. Appendices
